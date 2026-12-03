@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12"><meta name="description" content="Publique projetos ZIP no GitHub com segurança usando ARA 42.">
+  <title>ARA 42 — Publicador GitHub</title><link rel="icon" href="/assets/ara-42-logo.png"><link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar"><a class="brand" href="/"><img src="/assets/ara-42-logo.png" alt="ARA 42"><span><b>ARA 42</b><small>GITHUB PUBLISHER</small></span></a><div class="online"><i></i> SISTEMA ONLINE</div></header>
+    <main>
+      <section class="hero"><div class="eyebrow"><span>42</span> DEPLOY ASSISTANT</div><h1>Seu projeto.<br><em>Publicado.</em></h1><p>Envie um ZIP e publique seus arquivos no GitHub em poucos passos.</p></section>
+      <div class="layout">
+        <section class="panel form-panel">
+          <div class="panel-heading"><div><span class="kicker">NOVA PUBLICAÇÃO</span><h2>Configurar projeto</h2></div><span class="step-badge">01 <span>/ 03</span></span></div>
+          <form id="publish-form">
+            <label class="field-label" for="archive">ARQUIVO DO PROJETO</label>
+            <label class="dropzone" for="archive" id="dropzone"><input id="archive" name="archive" type="file" accept=".zip,application/zip" required><span class="upload-icon">↑</span><strong id="file-name">Arraste seu ZIP aqui</strong><small id="file-meta">ou clique para escolher · máximo 100 MB</small></label>
+            <div id="upload-meter" class="upload-meter hidden"><div><span id="upload-label">Enviando arquivo</span><b id="upload-percent">0%</b></div><div class="meter-track"><i id="upload-bar"></i></div></div>
+            <div class="grid two">
+              <div class="field"><label for="token">GITHUB PERSONAL ACCESS TOKEN</label><div class="secret-wrap"><input id="token" type="password" autocomplete="off" placeholder="ghp_••••••••••••••••" required><button type="button" id="show-token" aria-label="Mostrar token">◉</button></div><small>Usado apenas nesta operação e removido ao final.</small></div>
+              <div class="field"><label for="owner">PROPRIETÁRIO / ORGANIZAÇÃO</label><input id="owner" value="allyxzs" required maxlength="100" placeholder="allyxzs"></div>
+            </div>
+            <div class="grid two">
+              <div class="field"><label for="repo">REPOSITÓRIO</label><input id="repo" required maxlength="100" placeholder="nome-do-projeto"></div>
+              <div class="field"><label for="branch">BRANCH DE DESTINO</label><input id="branch" value="main" required maxlength="200"></div>
+            </div>
+            <div class="grid two">
+              <div class="field"><label for="visibility">VISIBILIDADE AO CRIAR</label><select id="visibility"><option value="public">Público</option><option value="private">Privado</option></select></div>
+              <div class="field"><label for="message">MENSAGEM DE COMMIT</label><input id="message" value="feat: publicar projeto com ARA 42" maxlength="500" required></div>
+            </div>
+            <label class="check-row"><input type="checkbox" id="create-repo" checked><span class="check-custom"></span><span>Criar o repositório se ele ainda não existir</span></label>
+            <label class="check-row"><input type="checkbox" id="skip-env"><span class="check-custom"></span><span>Ignorar arquivos <code>.env</code> (recomendado)</span></label>
+            <div class="security-note"><span>⌑</span><p><b>Token protegido</b><br>O PAT trafega somente no envio HTTPS, não é salvo em banco de dados e não aparece no histórico.</p></div>
+            <button class="submit" id="submit" type="submit"><span>Publicar no GitHub</span><b>→</b></button>
+          </form>
+        </section>
+        <aside class="side-column">
+          <section class="panel progress-panel"><div class="panel-heading"><div><span class="kicker">ACOMPANHAMENTO</span><h2>Status da publicação</h2></div><span class="live-dot"></span></div><div id="status-empty" class="empty-state"><div class="orbit">42</div><b>Aguardando projeto</b><span>O progresso aparecerá aqui em tempo real.</span></div><div id="progress" class="progress-list hidden"></div><div id="result" class="result hidden"></div></section>
+          <section class="panel history-panel"><div class="panel-heading"><div><span class="kicker">ATIVIDADE RECENTE</span><h2>Histórico</h2></div><span class="history-count" id="history-count">0</span></div><div id="history" class="history-list"><div class="history-empty">Suas publicações aparecerão aqui.</div></div></section>
+          <section class="limits"><span class="kicker">LIMITES DE SEGURANÇA</span><div><span>ZIP</span><b>100 MB</b></div><div><span>Arquivos</span><b>3.000 máx.</b></div><div><span>Por arquivo</span><b>25 MB</b></div></section>
+        </aside>
+      </div>
+      <footer><span>ARA 42 <i>·</i> Publicador GitHub</span><span>Feito para publicar com confiança.</span></footer>
+    </main>
+  </div>
+</body>
+</html>
