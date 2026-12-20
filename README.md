@@ -43,6 +43,14 @@ O ZIP é armazenado temporariamente em diretório privado, cada caminho interno 
 
 > ARA 42 publica o conteúdo do ZIP como recebido (exceto itens filtrados). Revise o conteúdo e remova segredos antes de publicar. Use a opção de ignorar `.env` quando necessário.
 
+## Testes
+
+Testes de guardas (Zip Slip, token nunca ecoado em erro/histórico, tetos de extração, CRC e rate limit), sem rede e sem token real:
+
+```bash
+npm test
+```
+
 ## Stack
 
 **Node.js 22 · Express · Octokit · yauzl · HTML/CSS/JavaScript · Docker Compose**
